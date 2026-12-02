@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <title>Browser Speech Synthesis Lab</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <p class="eyebrow">LOCAL BROWSER PLAYGROUND</p>
+      <h1>Speech Synthesis Lab</h1>
+      <p class="intro">Explore voices and playback controls using the browser's built-in speech engine.</p>
+    </header>
+    <section class="panel">
+      <label for="text">Text to speak</label>
+      <textarea id="text" rows="5">Hello! This is a local speech synthesis experiment.</textarea>
+      <div class="field">
+        <label for="voice">Voice</label>
+        <select id="voice"><option value="">Loading available voices…</option></select>
+      </div>
+      <div class="sliders">
+        <div><label for="rate">Rate <output id="rateValue">1.0</output></label><input id="rate" type="range" min="0.5" max="2" step="0.1" value="1"></div>
+        <div><label for="pitch">Pitch <output id="pitchValue">1.0</output></label><input id="pitch" type="range" min="0" max="2" step="0.1" value="1"></div>
+        <div><label for="volume">Volume <output id="volumeValue">1.0</output></label><input id="volume" type="range" min="0" max="1" step="0.1" value="1"></div>
+      </div>
+      <div class="actions">
+        <button id="speak">Speak</button>
+        <button id="pause" class="secondary">Pause</button>
+        <button id="resume" class="secondary">Resume</button>
+        <button id="cancel" class="quiet">Cancel</button>
+      </div>
+      <p id="status" class="status" role="status" aria-live="polite">Checking browser support…</p>
+    </section>
+    <footer>Text stays in this page. Voice availability depends on your browser and operating system.</footer>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
